@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>Log My Drives Privacy Policy</h1>
-<p class="updated">Last updated: December 3, 2026</p>
+<p class="updated">Last updated: December 5, 2026</p>
 
 <h2>Overview</h2>
 <p>Log My Drives is a free teen driver permit hours tracker. This policy explains what the app stores, where it is stored, who can see it, and how to delete it.</p>
@@ -27,30 +27,31 @@
 <p><strong>In short:</strong></p>
 <ul>
   <li>Drives are saved on your phone and synced through Apple's iCloud so the teen and supervisors see the same log.</li>
-  <li>Synced drives, including a simplified map of each route, are stored in a shared iCloud database. <strong>Anyone who has the teen's invite code can see that family's drives.</strong> Share the code only with your supervisors.</li>
+  <li>Synced drives, including a simplified map of each route, and the places your family saves to drive to (like Home or School) are stored in a shared iCloud database. <strong>Anyone who has the teen's invite code can see that family's drives and saved places.</strong> Share the code only with your supervisors.</li>
   <li>The app has no ads, no analytics and no third-party tracking.</li>
   <li>If you use <strong>Report a Problem</strong>, a copy of the data on your phone is sent to us so we can fix the problem. Nothing is sent unless you tap Send, and reports are deleted after 90 days.</li>
-  <li>"Delete All Data" in the app does <strong>not</strong> remove drives from iCloud. Email us to have them removed.</li>
+  <li>When a teen uses "Delete All Data", the family's drives and saved places are also erased from iCloud. When a supervisor uses it, the family's records stay. Email us to have anything removed.</li>
 </ul>
 </div>
 
 <h2>Data Storage</h2>
 
 <h3>On your phone</h3>
-<p>The app saves your profile, family, drives, full GPS routes and achievements on your iPhone using Apple's SwiftData framework. Places you save to pick as a destination (like Home or School) are also kept only on your phone. They are never uploaded to iCloud or sent to us.</p>
+<p>The app saves your profile, family, drives, full GPS routes and achievements on your iPhone using Apple's SwiftData framework. It also keeps the places your family saves to pick as a destination (like Home or School), which are shared through iCloud as described below.</p>
 
-<h3>In iCloud (shared with your family)</h3>
-<p>When you are signed in to iCloud, the app syncs your family's data through the <strong>public database</strong> of Apple's iCloud service (CloudKit). This is how a supervisor's phone gets the teen's drives. The app stores three kinds of records there:</p>
+<h3 id="icloud">In iCloud (shared with your family)</h3>
+<p>When you are signed in to iCloud, the app syncs your family's data through the <strong>public database</strong> of Apple's iCloud service (CloudKit). This is how a supervisor's phone gets the teen's drives. The app stores four kinds of records there:</p>
 <ul>
   <li><strong>Family record:</strong> the teen's name, the teen's state and the family's invite code.</li>
   <li><strong>Supervisor records:</strong> each supervisor's name and role (for example, parent), the invite code they joined with, and a random member ID.</li>
   <li><strong>Drive records:</strong> start and end times, total, day, night and bad-weather time, distance, road types and weather tags, the state, the supervisor's name and role, any supervisor notes, approval status and who approved it, whether the drive counts as instructor time, a change log (what was changed, when, and the name of the person who changed it), and a simplified route. See <a href="#location">Location Data</a>.</li>
+  <li><strong>Saved place records:</strong> the name, address and map location of each place the family saves to pick as a destination (like Home or School), and when it was last changed. Anyone connected to the family can add, change or delete them. A supervisor of more than one teen shares the same saved places with each of those families, so their teens see each other's saved places.</li>
 </ul>
 <p>iCloud also attaches an ID to each record that identifies the iCloud account that created it. This ID is specific to this app and does not include your Apple ID email address or your name.</p>
 <p>If you are not signed in to iCloud, nothing is uploaded and your drives stay only on your phone. They also won't appear on your supervisors' phones.</p>
 
 <h3>Who can see the shared records</h3>
-<p>The public database is not private to your family, and these records are not end-to-end encrypted. The app looks up a family's records by the teen's invite code, so <strong>anyone who has the invite code can see that family's drives</strong>, including routes, names and supervisor notes. Treat the invite code like a password and give it only to the supervisors you choose.</p>
+<p>The public database is not private to your family, and these records are not end-to-end encrypted. The app looks up a family's records by the teen's invite code, so <strong>anyone who has the invite code can see that family's drives and saved places</strong>, including routes, addresses, names and supervisor notes. Treat the invite code like a password and give it only to the supervisors you choose.</p>
 <p>We (the developer) can also view these records using Apple's CloudKit tools. We use them only to run, support and fix the app, and to count how many families and supervisors use it (by state and role, without names).</p>
 
 <h3>In iCloud Keychain</h3>
@@ -92,7 +93,7 @@
   <li>Never shared live. Supervisors cannot see your location while you drive.</li>
 </ul>
 <p>Maps in the app and in PDF exports are drawn by Apple Maps, which loads map images from Apple for the area shown.</p>
-<p>When a drive starts, you can choose where you're going so the app can end the drive when you arrive. Choosing one is optional. Searching for a place is handled by Apple Maps, which receives what you type and your general area so it can suggest nearby places. The destination stays on your phone: it is not saved with the drive, uploaded to iCloud or sent to us.</p>
+<p>When a drive starts, you can choose where you're going so the app can end the drive when you arrive. Choosing one is optional. Searching for a place is handled by Apple Maps, which receives what you type and your general area so it can suggest nearby places. The destination is not saved with the drive or sent to us. A destination you don't save stays on your phone. A destination you save as a place (like Home) is shared with your family through iCloud, as described in <a href="#icloud">In iCloud</a>.</p>
 
 <h2>Data We Do Not Collect</h2>
 <p>Log My Drives does not collect:</p>
@@ -116,15 +117,17 @@
 
 <h2 id="deletion">Data Deletion</h2>
 <p><strong>Deleting one drive</strong> removes it from your phone and your family's phones. In iCloud, the drive record is marked as deleted so other phones remove it, but the record and its contents are kept.</p>
+<p><strong>Deleting a saved place</strong> removes it from every phone connected to the family. In iCloud, its record is marked as deleted and its name, address and location are erased.</p>
 <p><strong>"Delete All Data"</strong> in Settings:</p>
 <ul>
   <li>Removes all drives, routes, achievements, profiles, saved places and family data from your phone.</li>
   <li>Removes your profile and invite codes from iCloud Keychain, which also removes them from your other devices.</li>
   <li>Deletes your account-recovery record from your private iCloud database.</li>
-  <li>If you are the teen, deletes the family record (teen name, state and invite code) from the shared iCloud database.</li>
+  <li>If you are the teen, erases the family from the shared iCloud database: each drive record is emptied (only its start and end times are kept) and marked as deleted, so it also disappears from your supervisors' phones; each supervisor record is marked as removed; the family's saved place records are deleted; and the family record (teen name, state and invite code) is deleted.</li>
+  <li>If you are a supervisor, marks your supervisor records as removed, which disconnects you from the family. The family's drives and saved places stay.</li>
 </ul>
-<p><strong>"Delete All Data" does not delete drive records or supervisor records from the shared iCloud database.</strong> They stay there and can still be found with the invite code. Removing a supervisor from a family also marks their record as removed rather than deleting it.</p>
-<p>To have a family's drive and supervisor records deleted from iCloud, email us at <a href="mailto:chris@tidygolinks.com">chris@tidygolinks.com</a> with the teen's invite code, and we will delete them. Copies can remain in our nightly backups for up to 90 days after that.</p>
+<p>Emptied drive records and removed supervisor records stay in the shared iCloud database. Removing a supervisor from a family also marks their record as removed rather than deleting it.</p>
+<p>To have a family's drive, supervisor or saved place records deleted from iCloud, email us at <a href="mailto:chris@tidygolinks.com">chris@tidygolinks.com</a> with the teen's invite code, and we will delete them. Copies can remain in our nightly backups for up to 90 days after that.</p>
 <p><strong>Problem reports</strong> are deleted automatically 90 days after they arrive (backups can keep a copy for up to 30 days after that). "Delete All Data" does not affect reports you've already sent. To have one deleted sooner, email us with its reference number.</p>
 <p>Deleting the app from your phone removes only the data on that phone.</p>
 
